@@ -375,6 +375,16 @@ export function BotGame() {
     [addMoveRecord, finishGame, game, gameResult, isThinking, makeBotMove, syncGame],
   );
 
+  const canMovePlayerPiece = useCallback(
+    (_square: string, piece: string) =>
+      !isThinking &&
+      !gameResult &&
+      !game.isGameOver() &&
+      game.turn() === "w" &&
+      piece.startsWith("w"),
+    [game, gameResult, isThinking],
+  );
+
   const resetGame = useCallback(() => {
     clearBotTimeout();
     gameVersionRef.current += 1;
@@ -545,6 +555,7 @@ export function BotGame() {
           <ChessBoard
             position={boardFen}
             onPieceDrop={onDrop}
+            canDragPiece={canMovePlayerPiece}
             arePiecesDraggable={!isThinking && !isGameFinished}
             arrows={isGameFinished ? reviewBoardArrows : []}
             squareStyles={reviewSquareStyles}
